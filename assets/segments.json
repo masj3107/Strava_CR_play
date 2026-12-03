@@ -1,5 +1,115 @@
 [
   {
+    "date": "Nov 7, 2026",
+    "distance_km": 0.25,
+    "elevation_m": 12,
+    "link": "https://www.strava.com/segments/41201226",
+    "name": "Frejs Lactate Launcher",
+    "time": "44s",
+    "time_link": "https://www.strava.com/segment_efforts/3554161985508834710",
+    "type": "Run"
+  },
+  {
+    "date": "Nov 3, 2026",
+    "distance_km": 0.47,
+    "elevation_m": 17,
+    "link": "https://www.strava.com/segments/17661825",
+    "name": "You have a dollar?",
+    "time": "1:19",
+    "time_link": "https://www.strava.com/segment_efforts/3552665225495843318",
+    "type": "Run"
+  },
+  {
+    "date": "Nov 3, 2026",
+    "distance_km": 0.22,
+    "elevation_m": 15,
+    "link": "https://www.strava.com/segments/18343712",
+    "name": "Sjukhusbacken",
+    "time": "36s",
+    "time_link": "https://www.strava.com/segment_efforts/3552665225497473526",
+    "type": "Run"
+  },
+  {
+    "date": "Nov 3, 2026",
+    "distance_km": 0.26,
+    "elevation_m": 9,
+    "link": "https://www.strava.com/segments/42243980",
+    "name": "Genom Jamtli",
+    "time": "48s",
+    "time_link": "https://www.strava.com/segment_efforts/3552665225495271926",
+    "type": "Run"
+  },
+  {
+    "date": "Nov 1, 2026",
+    "distance_km": 0.1,
+    "elevation_m": 9,
+    "link": "https://www.strava.com/segments/19069721",
+    "name": "Margareta - Dammen",
+    "time": "19s",
+    "time_link": "https://www.strava.com/segment_efforts/3551926965561865104",
+    "type": "Run"
+  },
+  {
+    "date": "Nov 1, 2026",
+    "distance_km": 0.22,
+    "elevation_m": 7,
+    "link": "https://www.strava.com/segments/18155236",
+    "name": "Snabbstigen",
+    "time": "43s",
+    "time_link": "https://www.strava.com/segment_efforts/3551926965558808464",
+    "type": "Run"
+  },
+  {
+    "date": "Oct 31, 2026",
+    "distance_km": 0.27,
+    "elevation_m": 3,
+    "link": "https://www.strava.com/segments/23622916",
+    "name": "Förbi Korset",
+    "time": "58s",
+    "time_link": "https://www.strava.com/segment_efforts/3551587653413772288",
+    "type": "Run"
+  },
+  {
+    "date": "Oct 31, 2026",
+    "distance_km": 0.17,
+    "elevation_m": 10,
+    "link": "https://www.strava.com/segments/19149679",
+    "name": "Källarbacken",
+    "time": "40s",
+    "time_link": "https://www.strava.com/segment_efforts/3551587653411504128",
+    "type": "Run"
+  },
+  {
+    "date": "Oct 31, 2026",
+    "distance_km": 0.19,
+    "elevation_m": 4,
+    "link": "https://www.strava.com/segments/23622877",
+    "name": "Harmsarvsstigen",
+    "time": "35s",
+    "time_link": "https://www.strava.com/segment_efforts/3551587653415278592",
+    "type": "Run"
+  },
+  {
+    "date": "Oct 19, 2026",
+    "distance_km": 0.18,
+    "elevation_m": 21,
+    "link": "https://www.strava.com/segments/11257253",
+    "name": "Övre Parkgatan Gauntlet",
+    "time": "37s",
+    "time_link": "https://www.strava.com/segment_efforts/3547217898275795052",
+    "type": "Run"
+  },
+  {
+    "date": "Oct 19, 2026",
+    "distance_km": 0.22,
+    "elevation_m": 21,
+    "link": "https://www.strava.com/segments/14105277",
+    "name": "Parkgatan (övre) Gauntlet",
+    "time": "45s",
+    "time_link": "https://www.strava.com/segment_efforts/3547217898275692652",
+    "type": "Run"
+  },
+  {
     "date": "Jul 25, 2026",
     "distance_km": 0.25,
     "elevation_m": 17,
