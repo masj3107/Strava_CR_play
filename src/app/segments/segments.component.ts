@@ -84,7 +84,7 @@ export class SegmentsComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     const host = this.mapHost.nativeElement;
-    this.map = L.map(host, { center: this.origin, zoom: 12, scrollWheelZoom: false });
+    this.map = L.map(host, { center: this.origin, zoom: 12, scrollWheelZoom: true });
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19, className: 'terrain-tiles',
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
