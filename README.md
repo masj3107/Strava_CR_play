@@ -1,44 +1,25 @@
-# Strava_CR_play
+# Strava CR Play
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.1.3.
+En Angular-app som visualiserar stående segmentrekord på en Leaflet-karta.
+Kartan och listan delar markerat segment. Använd sportfilter, sökfält och
+sortering för att hitta ett rekord, eller välj ett år i troféskåpet och gå
+direkt till ett segment.
 
-## Development server
+- Demo: https://masj3107.github.io/Strava_CR_play/
+- Den tidigare ingången `/segments` och datamängder under `/segments/:dataset`
+  och `/:dataset` fungerar fortfarande. Startvyn använder `assets/segments.json`.
+- Datamängderna är ögonblicksbilder, inte livehämtningar från Strava.
+  Bakgrundskartan kommer från OpenStreetMap. Rekordens geometri och tider
+  kommer från respektive datamängd.
 
-To start a local development server, run:
-ng serve
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Kör lokalt
 
-## Code scaffolding
+```sh
+npm ci
+npm start
+```
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-ng generate component component-name
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-ng generate --help
-## Building
-
-To build the project run:
-ng build
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-ng test
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-ng e2e
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Installing Angular CLI
-
-To install Angular CLI globally, run:
-npm install -g @angular/cli
-
-## Installing Angular Material
-
-To install Angular Material, run:
-npm install @angular/material @angular/cdk @angular/animations
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Bygg med `npm run build`. För GitHub Pages ligger de byggda filerna i
+`dist/my-frontend/browser`. Publiceringsgrenen `gh-pages` behåller en
+`404.html` som motsvarar byggd `index.html`, så att Angular även får hantera
+direktlänkar till segmentvyerna.

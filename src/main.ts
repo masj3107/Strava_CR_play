@@ -6,8 +6,5 @@ import { routes } from './app/app.routes';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 
 bootstrapApplication(AppComponent, {
-  providers: [
-    provideRouter(routes),
-    provideHttpClient(), provideAnimationsAsync(), provideAnimationsAsync(), provideAnimationsAsync(), provideAnimationsAsync() // Lägg till detta för att registrera HttpClient globalt
-  ]
+  providers: [provideRouter(routes), provideHttpClient(), provideAnimationsAsync()]
 }).catch(err => console.error(err));

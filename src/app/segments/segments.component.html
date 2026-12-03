@@ -1,117 +1,97 @@
-<div class="main-content">
-  <mat-card class="map-card">
-    <h1 class="table-title">
-      <mat-icon class="table-title-icon">map</mat-icon>
-      My Conquered Segments
-    </h1>
-    <div id="map"></div>
-  </mat-card>
+<header class="top">
+  <div class="top-inner">
+    <button class="brand" type="button" (click)="setView('map')" aria-label="Strava CR Play, gå till kartan">STRAVA CR <strong>PLAY</strong></button>
+    <nav aria-label="Huvudmeny">
+      <button type="button" [attr.aria-current]="view === 'map' ? 'page' : null" (click)="setView('map')"><span aria-hidden="true">⌖</span> Karta</button>
+      <button type="button" [attr.aria-current]="view === 'trophies' ? 'page' : null" (click)="setView('trophies')"><span aria-hidden="true">♛</span> Troféskåp</button>
+    </nav>
+  </div>
+</header>
 
-  <mat-card class="summary-card">
-    <div class="summary-grid">
-      <h2><img class="crown-icon" src="assets/segmentCrown.svg" alt="Crown"> Still-Standing CRs by Year Set</h2>
-      <div class="grid-container">
-        <div *ngFor="let year of crsPerYear | keyvalue" class="grid-item">
-          <div class="cr-year-row">
-            <mat-icon class="year-badge">calendar_today</mat-icon>
-            <span class="year">{{ year.key }}</span>
-          </div>
-          <div class="cr-value-row">
-            <ng-container *ngFor="let crown of [].constructor(year.value)">
-              <img class="crown-icon" src="assets/segmentCrown.svg" alt="Crown">
-            </ng-container>
-          </div>
+<main class="shell">
+  <div *ngIf="loading" class="notice" role="status">Laddar segmentrekord…</div>
+  <div *ngIf="error" class="notice" role="alert">Det gick inte att läsa segmentdatan för den här sidan. <a href="./">Till standardkartan</a></div>
+
+  <section [hidden]="view !== 'map'" aria-labelledby="map-title">
+    <div class="hero">
+      <div class="headline">
+        <div class="crest" aria-hidden="true"><img src="assets/segmentCrown.svg" alt=""></div>
+        <div>
+          <p class="eyebrow">Segmentjakt · Karta</p>
+          <h1 id="map-title" tabindex="-1">{{ loading || error ? 'Dina segmentrekord' : segments.length + ' rekord som står kvar' }}</h1>
+          <p class="subtitle">Utforska dina segmentrekord för löpning, cykel och längdskidor.</p>
         </div>
       </div>
+      <div class="sport-picker" role="group" aria-label="Filtrera efter sport">
+        <button *ngFor="let item of sports" type="button" [attr.aria-pressed]="sport===item.key" (click)="setSport(item.key)">
+          <svg *ngIf="item.symbol==='run'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="16" cy="4" r="2"/><path d="m8 10 5-3 3 4 4 1M9 21l3-6 4 2 2 4M4 17l4-1 4-6"/></svg>
+          <svg *ngIf="item.symbol==='ride'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="17" r="3.5"/><circle cx="19" cy="17" r="3.5"/><path d="M5 17l4-8 5 8H5m9 0 3-10h3M7 9h5"/></svg>
+          <svg *ngIf="item.symbol==='ski'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="4" r="2"/><path d="m8 10 4-3 3 4 4 1m1-3-3 11m-6-9-2 5 6 3M5 19l11 3h4"/></svg>
+          {{item.label}}
+        </button>
+      </div>
     </div>
-  </mat-card>
 
-  <mat-card class="table-card">
-    <table mat-table [dataSource]="dataSource" matSort class="styled-table">
-      <!-- Type Column -->
-      <ng-container matColumnDef="type">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header></th>
-        <td mat-cell *matCellDef="let segment">
-          <mat-chip [color]="segment.type === 'Run' ? 'primary' : 'accent'" selected>
-            <mat-icon *ngIf="segment.type === 'Run' || segment.type === 'Trail Run'">directions_run</mat-icon>
-            <mat-icon *ngIf="segment.type === 'Nordic Ski'">downhill_skiing</mat-icon>
-            <mat-icon *ngIf="segment.type === 'Ride'">directions_bike</mat-icon>
-            {{ segment.type }}
-          </mat-chip>
-        </td>
-      </ng-container>
-      <!-- Name Column -->
-      <ng-container matColumnDef="name">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          <mat-icon class="segment-icon">flag</mat-icon>
-          Name</th>
-        <td mat-cell *matCellDef="let segment">
-          <a [href]="segment.link" target="_blank">{{ segment.name }}</a>
-        </td>
-      </ng-container>
-      <!-- Distance Column -->
-      <ng-container matColumnDef="distance_km">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          <mat-icon class="segment-icon">straighten</mat-icon>
-          Dist (km)
-        </th>
-        <td mat-cell *matCellDef="let segment">
-          {{ segment.distance_km }}
-        </td>
-      </ng-container>
-      <!-- Elevation Column -->
-      <ng-container matColumnDef="elevation_m">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          <mat-icon class="segment-icon">terrain</mat-icon>
-          Elev (m)
-        </th>
-        <td mat-cell *matCellDef="let segment">
-          {{ segment.elevation_m }}
-        </td>
-      </ng-container>
-      <!-- Time Column -->
-      <ng-container matColumnDef="time">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          <mat-icon class="segment-icon">timer</mat-icon>
-          Time
-        </th>
-        <td mat-cell *matCellDef="let segment">
-          <a [href]="segment.time_link" target="_blank">{{ segment.time }}</a>
-        </td>
-      </ng-container>
-      <!-- Efforts Column -->
-      <ng-container matColumnDef="effort_count">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          <mat-icon color="accent">bar_chart</mat-icon>
-          Efforts
-        </th>
-        <td mat-cell *matCellDef="let segment">
-          <span class="effort-badge">{{ segment.effort_count }}</span>
-        </td>
-      </ng-container>
-      <!-- Athletes Column -->
-      <ng-container matColumnDef="athlete_count">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          <mat-icon color="accent">group</mat-icon>
-          Athletes
-        </th>
-        <td mat-cell *matCellDef="let segment">
-          <span class="athlete-badge">{{ segment.athlete_count }}</span>
-        </td>
-      </ng-container>
-      <!-- Date Column -->
-      <ng-container matColumnDef="date">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          <mat-icon class="segment-icon">event</mat-icon>
-          Date
-        </th>
-        <td mat-cell *matCellDef="let segment">
-          {{ segment.date }}
-        </td>
-      </ng-container>
-      <!-- Header and Rows -->
-      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-    </table>
-  </mat-card>
-</div>
+    <div class="dashboard">
+      <section class="map-card" aria-label="Segmentkarta">
+        <div #mapHost id="map" role="region" aria-label="Interaktiv karta med segmentrekord"></div>
+        <button type="button" class="fit" (click)="resetMap()"><span aria-hidden="true">⌖</span> Visa hela kartan</button>
+        <div class="map-msg" *ngIf="tileError" role="status">Bakgrundskartan kunde inte laddas. Segmenten kan fortfarande visas.</div>
+        <div class="map-msg" *ngIf="!loading && !error && !visible.length">Inga segment matchar filtren.</div>
+      </section>
+      <aside class="panel" aria-labelledby="segment-list">
+        <div class="section-top">
+          <h2 id="segment-list">Segment <span aria-live="polite">{{visible.length}}</span></h2>
+          <button *ngIf="year !== null" class="year-filter" type="button" (click)="clearYear()" [attr.aria-label]="'Ta bort årsfiltret ' + year">{{ year }} ×</button>
+        </div>
+        <div class="search-bar">
+          <label><span class="sr-only">Sök segment</span><input type="search" placeholder="Sök segment" [value]="query" (input)="setQuery($any($event.target).value)"></label>
+          <label><span class="sr-only">Sortera segment</span><select [value]="sort" (change)="setSort($any($event.target).value)">
+            <option value="latest">Senaste</option><option value="name">Namn</option><option value="fastest">Snabbast</option><option value="distance">Distans</option>
+          </select></label>
+        </div>
+        <div class="results" aria-label="Segmentlista">
+          <button class="result" type="button" *ngFor="let s of visible" [attr.aria-pressed]="selected === s" (click)="select(s,true,true)">
+            <span class="result-name">{{s.name}}<small>{{sportLabel(s)}}</small></span><strong>{{formatTime(s.time)}}</strong><span class="chevron" aria-hidden="true">›</span>
+          </button>
+          <div class="empty" *ngIf="!loading && !error && !visible.length">Inga segment matchar. <button class="subtle" type="button" (click)="clear()">Rensa filtren</button></div>
+        </div>
+
+        <section *ngIf="selected as s" #detail class="detail" tabindex="-1" aria-labelledby="detail-title">
+          <p class="record-label">♛ Segmentrekord · står kvar</p>
+          <h2 id="detail-title">{{s.name}}</h2>
+          <dl class="stats">
+            <div><dt>Tid</dt><dd>{{formatTime(s.time)}}</dd></div>
+            <div><dt>Distans</dt><dd>{{s.distance_km < 1 ? ((s.distance_km*1000 | number:'1.0-0') + ' m') : ((s.distance_km | number:'1.0-2') + ' km')}}</dd></div>
+            <div><dt>Stigning</dt><dd>{{s.elevation_m}} m</dd></div>
+          </dl>
+          <p class="meta">{{formatDate(s)}}<ng-container *ngIf="s.athlete_count"> · {{s.athlete_count}} deltagare</ng-container><ng-container *ngIf="s.effort_count"> · {{s.effort_count}} försök</ng-container></p>
+          <p *ngIf="!hasSelectedRoute" class="meta">Kartspår saknas för det här segmentet.</p>
+          <a *ngIf="safeLink(s.link) as href" class="primary" [href]="href" target="_blank" rel="noopener noreferrer">Visa på Strava <svg class="external" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3H3v10h10V9M9 3h4v4m0-4L7 9"/></svg></a>
+          <a *ngIf="safeLink(s.time_link) as href" class="effort" [href]="href" target="_blank" rel="noopener noreferrer">Visa rekordförsöket <svg class="external" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3H3v10h10V9M9 3h4v4m0-4L7 9"/></svg></a>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <section *ngIf="view === 'trophies'" class="trophy" aria-labelledby="trophy-title">
+    <p class="eyebrow">Segmentjakt · Resultat</p>
+    <h1 id="trophy-title">Troféskåp</h1>
+    <div class="trophy-score"><div><strong>{{segments.length}}</strong><p>Rekord som står kvar</p></div><img src="assets/segmentCrown.svg" alt=""></div>
+    <div class="trophy-grid">
+      <section aria-labelledby="year-title"><h2 id="year-title">Rekord per år</h2>
+        <button class="year-row" type="button" *ngFor="let y of years" [attr.aria-pressed]="trophyYear === y.year" (click)="showYear(y.year)">
+          <strong>{{y.year}}</strong><span class="year-bar" aria-hidden="true"><i [style.width.%]="y.count / maxYearCount * 100"></i></span><span>{{y.count}} <span class="gold" aria-hidden="true">♛</span></span>
+        </button>
+        <p class="meta" *ngIf="!years.length && !loading && !error">Inga rekord att visa.</p>
+      </section>
+      <section class="trophy-list" aria-labelledby="trophy-list-title"><h2 id="trophy-list-title">{{trophyYear ? 'Rekord från ' + trophyYear : 'Senaste rekord'}}</h2>
+        <article class="award" *ngFor="let s of trophyRows | slice:0:(trophyYear ? trophyRows.length : 6)">
+          <div class="award-title"><svg *ngIf="miniature.get(s) as trace" class="mini-route" viewBox="0 0 100 58" aria-hidden="true"><polyline [attr.points]="trace"></polyline></svg><div><h3>{{s.name}}</h3><p class="meta">{{formatTime(s.time)}} · {{formatDate(s)}}</p></div></div>
+          <button class="primary" type="button" (click)="showOnMap(s)" [attr.aria-label]="'Visa ' + s.name + ' på kartan'">Visa på kartan</button>
+        </article>
+      </section>
+    </div>
+  </section>
+  <footer>STRAVA CR PLAY <span>Oberoende segmentprojekt · Inte en officiell Strava-tjänst</span></footer>
+</main>

@@ -1,4 +1,13 @@
-/* You can add global styles to this file, and also import other style files */
-
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+:root {
+  color-scheme: dark; font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #101210; color: #f7ede0; font-synthesis: none;
+}
+body { margin: 0; min-width: 0; }
+* { box-sizing: border-box; }
+button, input, select { font: inherit; }
+button, a, input, select { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #ffc872; outline-offset: 3px; }
+.leaflet-container .terrain-tiles { filter: grayscale(.66) brightness(.46) sepia(.33) hue-rotate(35deg) saturate(.72); }
+.trail-pin { display: grid; place-items: center; }
+.trail-pin span { pointer-events:none; display:block; width:12px; height:12px; border: 2px solid #f8eddb; background:#1b231a; border-radius:50%; box-shadow:0 2px 6px #000a; }
+.trail-pin--active span { width:20px; height:20px; border:3px solid #fff0dc; background:#ff7031; }
